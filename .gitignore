@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+# never commit keys
+fincrypt-master.json
+*.master.json
+fincrypt-keys.db
+*.db
+fincrypt-audit.jsonl

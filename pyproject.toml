@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fincrypt"
+version = "0.1.0"
+description = "Field-level encryption for data and ML pipelines with per-customer keys and crypto-shredding: erase a customer from every file, backup and training set by destroying one key."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Vasu Koduri" }]
+keywords = ["encryption", "crypto-shredding", "legal-hold", "data-retention", "kafka", "aws-kms", "data-masking", "field-level-encryption", "format-preserving-encryption", "ff1", "gdpr", "right-to-be-forgotten", "pandas", "parquet", "data-engineering", "privacy"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security :: Cryptography",
+  "Topic :: Database",
+]
+dependencies = ["cryptography>=42", "PyYAML>=6"]
+
+[project.optional-dependencies]
+pandas = ["pandas>=1.5"]
+polars = ["polars>=0.20"]
+parquet = ["pyarrow>=12"]
+aws = ["boto3>=1.26"]
+all = ["pandas>=1.5", "polars>=0.20", "pyarrow>=12", "boto3>=1.26"]
+dev = ["pytest>=7", "pytest-cov>=4", "ruff>=0.5", "pandas>=1.5", "polars>=0.20", "pyarrow>=12"]
+
+[project.scripts]
+fincrypt = "fincrypt.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/vasukoduri/fincrypt"
+Issues = "https://github.com/vasukoduri/fincrypt/issues"
+Changelog = "https://github.com/vasukoduri/fincrypt/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/vasukoduri/fincrypt#readme"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
