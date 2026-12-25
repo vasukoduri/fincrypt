@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "fincrypt: Field-Level Encryption with Per-Customer Keys and Crypto-Shredding"
+authors:
+  - family-names: Koduri
+    given-names: Vasu
+version: 0.1.0
+date-released: 2026-12-25
+repository-code: https://github.com/vasukoduri/fincrypt
+url: https://pypi.org/project/fincrypt/
+license: Apache-2.0
+abstract: >-
+  Field-level encryption for data and ML pipelines with per-customer keys and crypto-shredding: erase a customer from every file, backup, Kafka topic and training set by destroying one key. Includes legal holds, purpose-based erasure, retention expiry, signed erasure certificates and NIST FF1 format-preserving encryption.
+keywords:
+  - encryption
+  - crypto-shredding
+  - format-preserving-encryption
+  - gdpr
+  - right-to-be-forgotten
+  - data-privacy
+  - data-engineering

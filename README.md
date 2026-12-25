@@ -8,10 +8,13 @@
 
 [![CI](https://github.com/vasukoduri/fincrypt/actions/workflows/ci.yml/badge.svg)](https://github.com/vasukoduri/fincrypt/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/fincrypt)](https://pypi.org/project/fincrypt/)
+[![Downloads](https://static.pepy.tech/badge/fincrypt/month)](https://pepy.tech/project/fincrypt)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vasukoduri/fincrypt/blob/main/notebooks/quickstart.ipynb)
 ![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-3776AB?logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/license-Apache%202.0-2ea44f)
 ![FF1](https://img.shields.io/badge/FPE-NIST%20SP%20800--38G%20FF1-orange)
 
+[Try it](#-try-it-in-30-seconds) •
 [Quick start](#-quick-start) •
 [How it works](#-how-crypto-shredding-works) •
 [Policy](#%EF%B8%8F-the-policy-file) •
@@ -23,6 +26,19 @@
 [Security](#%EF%B8%8F-security-design-and-limits)
 
 </div>
+
+---
+
+## ⚡ Try it in 30 seconds
+
+```bash
+pip install fincrypt
+fincrypt demo
+```
+
+<p align="center"><img src="docs/demo.gif" alt="fincrypt encrypting, shredding, expiring and verifying customer data" width="860"></p>
+
+No setup: the demo creates a keystore and sample data in a temporary folder. Prefer a notebook? [Open the quick start in Google Colab](https://colab.research.google.com/github/vasukoduri/fincrypt/blob/main/notebooks/quickstart.ipynb).
 
 ---
 
@@ -80,6 +96,16 @@ customer's region**.
 
 Works with **pandas, polars, PyArrow**, lists of dicts, and **CSV, TSV, JSON Lines and Parquet** files.
 The core depends only on `cryptography` and `PyYAML`.
+
+---
+
+## 🤔 How is fincrypt different?
+
+| Tool | What it does | How fincrypt relates |
+|---|---|---|
+| [Parquet modular encryption](https://arrow.apache.org/docs/python/parquet.html#parquet-modular-encryption-columnar-encryption) | Encrypts Parquet columns with column keys | Protects one file format with keys per column. fincrypt encrypts values with keys per *customer*, so they stay protected in any format and can be erased one customer at a time. |
+| [CryptPandas](https://pypi.org/project/CryptPandas/) | Encrypts a whole DataFrame with a password | fincrypt encrypts only sensitive fields, so the rest of the data stays usable and joinable. |
+| [HashiCorp Vault Transit](https://developer.hashicorp.com/vault/docs/secrets/transit), cloud KMS | Encryption as a service | Building blocks. fincrypt adds per-customer keys, crypto-shredding with proof, legal holds, retention, format-preserving encryption and DataFrame policies, and can use AWS KMS for its master key. |
 
 ---
 
@@ -609,6 +635,21 @@ memorized identifiers.
 - Faster Luhn-preserving FPE
 - Postgres keystore backend for multi-writer pipelines
 - PDF erasure certificates
+
+---
+
+## 📖 Citation
+
+If you use fincrypt in research, please cite it. GitHub's **Cite this repository** button (from [`CITATION.cff`](CITATION.cff)) gives APA and BibTeX; or use:
+
+```bibtex
+@software{koduri_fincrypt_2026,
+  author  = {Koduri, Vasu},
+  title   = {fincrypt: Field-Level Encryption with Per-Customer Keys and Crypto-Shredding},
+  year    = {2026},
+  url     = {https://github.com/vasukoduri/fincrypt}
+}
+```
 
 ---
 
